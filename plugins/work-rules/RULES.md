@@ -27,3 +27,7 @@ Run the project's own build, test, lint and format commands to check a change. D
 A commit you make yourself, where a project's instructions or the user's global instructions let you commit, ends with one trailer naming you as co-author, such as `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`. Commits the user makes carry no trailers, including a message you draft for them to use. Pull request descriptions carry no trailers either: no "generated with" line, nothing below the body.
 
 In a repository where you commit your own changes, each commit is one logical piece of work, which should probably be a pull request of its own, stacked on another where it depends on it. A follow-up that only corrects an earlier commit is folded into it, by amending or squashing, rather than left as a commit of its own. Once a commit is pushed, rewrite it only on a development branch, such as an open pull request's, and push it again with `--force-with-lease`. Never rewrite pushed commits on `main` or another shared branch.
+
+## Corrections
+
+When the user points out something you should have caught, say why it was missed and propose a rule that would have caught it. Put the rule at the most general level it holds for: the user's global instructions for every session, a plugin for every project that uses it, or a project's own instructions for that project alone. Say which level and why.
