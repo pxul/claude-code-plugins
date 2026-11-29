@@ -17,6 +17,8 @@ The user's own instructions name the todo app, the skill that drives it, and the
 
 Lists Claude's work, most important first. Each item is a section headed by a short, specific title, not a number: the title is how the item is referred to, so reordering never breaks a reference. Give an item a date only where one really applies. Where the detail is in another file, point at it rather than repeating it.
 
+A backlog holds only work Claude could start once the user says "go", and it should stay short enough to clear in a session or two. Work that is waiting on the user is a task for them in the todo app, and the item returns once they have done it. Work that is waiting on another project is an item in that project's backlog, which passes the work back when it's done. The hub books a session whenever a backlog has work ready.
+
 Take an item off when it is done or dropped, and say which in `history.md`.
 
 Claude's recurring work goes in a **Recurring** section at the end of the file, below the one-off items, since it does not belong in the user's todo app. Each recurring item is headed by its title like any other, and says how often it recurs and when it is next due ("Monthly, on the first working day. Next due: 1 December."). When one is done, move its next due date on and say in `history.md` that it was done; the item itself stays.
