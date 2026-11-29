@@ -68,7 +68,7 @@
     {
       "name": "work-rules",
       "source": "./plugins/work-rules",
-      "description": "Working rules loaded into every session by a hook: stay in the working directory, ask questions one at a time in prose, keep emails as .md records, check changes with the project's own commands, and which commits carry a co-author trailer."
+      "description": "Working rules loaded into every session by a hook: stay in the working directory, ask questions one at a time in prose, keep emails as .md records, check changes with the project's own commands, which commits carry a co-author trailer, and propose a rule, at the right level, for something the user had to point out."
     }
   ]
 }
