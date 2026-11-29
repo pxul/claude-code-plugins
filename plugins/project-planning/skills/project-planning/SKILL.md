@@ -67,7 +67,7 @@ A project's repository is Claude's to commit: commit after each agreed change, w
 
 ## Public repositories
 
-A public repository keeps no `backlog.md` or `history.md`, since they name the user's projects and directories. Its planning lives in the private project that owns it, and its work is done from a session there with the public repository as a second working directory.
+A public repository keeps no `backlog.md` or `history.md`, since they name the user's projects and directories. Its planning lives in the private project that owns it, and its work is done from a session there with the public repository as a second working directory. An agent may not load a second working directory's instructions, so the private project's instructions say to read the public repository's own before changing anything in it.
 
 ## Sub-projects
 
