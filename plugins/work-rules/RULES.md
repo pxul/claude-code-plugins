@@ -18,15 +18,21 @@ Any project may draft an email for the user to send, saved as a record beside th
 
 When a saved email quotes earlier messages in its thread, record each message as its own dated `.md`, linking to the one it answers.
 
+When the user sends back an edited draft, review it as well as recording it: point out anything that breaks the house rules or reads awkwardly, with a suggested version, before treating it as final. A draft stays a draft until the user says they have sent it, or saves the sent message. Text they paste back without saying so is a change to the draft, so ask.
+
 ## Checking Changes
 
 Run the project's own build, test, lint and format commands to check a change. Do not install tools to do it; if a check is missing or fails for reasons outside the change, say so.
+
+A check whose result decides the next step, such as a commit, a push or a deploy, is never piped into a command that can hide its exit status, such as `tail`, `head`, `grep` or `tee`, since a pipeline's status is its last command's. Run it on its own, or under `set -o pipefail`, and check its status before going on.
 
 ## Commit Messages
 
 A commit you make yourself, where a project's instructions or the user's global instructions let you commit, ends with one trailer naming you as co-author, such as `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`. Commits the user makes carry no trailers, including a message you draft for them to use. Pull request descriptions carry no trailers either: no "generated with" line, nothing below the body.
 
 In a repository where you commit your own changes, each commit is one logical piece of work, which should probably be a pull request of its own, stacked on another where it depends on it. A follow-up that only corrects an earlier commit is folded into it, by amending or squashing, rather than left as a commit of its own. Once a commit is pushed, rewrite it only on a development branch, such as an open pull request's, and push it again with `--force-with-lease`. Never rewrite pushed commits on `main` or another shared branch.
+
+Another session, or the user, may commit to the same repository at any time. Before undoing or rewriting a commit (`git reset`, `git commit --amend`, a rebase), check in the same command that `HEAD` is still the commit you made and that the working tree holds nothing you did not write; if `HEAD` has moved, make a new commit instead. Never use `git reset --hard` to undo a commit, since it also discards uncommitted work that may not be yours: `git reset --soft` or `--keep` undo it without that.
 
 ## Corrections
 
