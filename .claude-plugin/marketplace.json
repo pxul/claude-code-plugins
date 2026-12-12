@@ -58,7 +58,7 @@
     {
       "name": "todoist",
       "source": "./plugins/todoist",
-      "description": "How the house planning conventions map onto Todoist through its connector: areas, Someday, cancelling, completions and time blocks."
+      "description": "How the house planning conventions map onto Todoist through its connector: areas, Someday, cancelling, task descriptions, completions and time blocks."
     },
     {
       "name": "work-item-briefs",
