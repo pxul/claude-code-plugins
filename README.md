@@ -8,9 +8,9 @@ A [Claude Code](https://code.claude.com) plugin marketplace holding my writing, 
 |---|---|
 | `code-review` | `/code-review:review` — the house code review: a summary and findings grouped by severity (Critical, Major, Minor, Nitpick), written to `<branch>-review-<NN>-<short-hash>.md` in the project root, with a focus on correctness, safety, tests, types and dead code. |
 | `core-rules` | Working rules added to every prompt by a hook rather than a skill, since they must always apply: TDD one test at a time, one plan step at a time, stop and ask about changes the plan does not cover, and change nothing after a `question:` prefix. |
+| `design-interview` | `/design-interview:design-interview` — a relentless interview to sharpen a plan or design, producing the specification, ADRs, glossary entries, and implementation notes as it goes. Bundles the `cross-examine` and `domain-modeling` skills it drives, and `to-issues` for breaking a specification into vertical-slice issues. Adapted from Matt Pocock's [mattpocock/skills](https://github.com/mattpocock/skills). |
 | `doc-conventions` | `/doc-conventions:doc-conventions` — ADR title and status format, working-note Lifespan lines, Mermaid diagram conventions, the specification/implementation-notes document set, and OpenAPI/AsyncAPI contract conventions. |
 | `go-style` | `/go-style:go-style` — the house Go style: interface placement (declare where consumed), error handling, doc and struct-field comments, testing with the standard library and go-cmp, naming, Go version checks, package layout, and more. Some rules are adapted from Steve Francia's [spf13/go-skills](https://github.com/spf13/go-skills). |
-| `grill-with-docs` | `/grill-with-docs:grill-with-docs` — a relentless interview to sharpen a plan or design, producing the specification, ADRs, glossary entries, and implementation notes as it goes. Bundles the `grilling` and `domain-modeling` skills it drives, and `to-issues` for breaking a specification into vertical-slice issues. Adapted from Matt Pocock's [mattpocock/skills](https://github.com/mattpocock/skills). |
 | `house-rules` | Style rules added to every session by a hook rather than a skill, since they must always apply: British English, lean and plain prose, markup conventions (backticked identifiers, cross-document links, lists), and formatting (24-hour times, no fraction characters, no em dashes, no semicolons in what is sent in the user's name, no hard-wrapped Markdown, commit messages wrapped at 72 columns). |
 | `message-time` | Adds a line such as `Time: 22:41, Friday 27 November 2026` to every prompt by a hook, in local time, so a session can tell when each message arrived and add up how long the user worked across breaks. |
 | `project-planning` | `/project-planning:project-planning` — the house planning conventions: `meta/backlog.md` (Claude's work, most important first, with a Recurring section for its repeating work), `meta/history.md` (each session's decisions), the user's actions in their todo app, a hub project that plans across projects, project briefs, and plans that state the current position. Your own instructions name the todo app and its skill (such as `todoist`) and the hub project. `/project-planning:join-hub` brings a project into the hub. A session-start hook asks for any uncommitted `backlog.md` change, such as items the hub added, to be committed first; it does nothing in a project without one. |
@@ -45,7 +45,7 @@ claude plugin install go-style@pxul-plugins
 
 Inside a Claude Code session, `/plugin install all@pxul-plugins` opens the plugin's details, where you choose a scope before it installs. `/plugin` → **Discover** lists every plugin in the marketplace to pick from.
 
-Skills are namespaced by their plugin (`/go-style:go-style`), and most also trigger automatically when a task matches their description. `grill-with-docs`, `to-issues` and `join-hub` run only when invoked by name.
+Skills are namespaced by their plugin (`/go-style:go-style`), and most also trigger automatically when a task matches their description. `design-interview`, `to-issues` and `join-hub` run only when invoked by name.
 
 ## Updating
 
@@ -90,4 +90,4 @@ A new plugin needs its directory under `plugins/`, an entry in `marketplace.json
 
 ## Licence
 
-[MIT](LICENSE). The `grill-with-docs` skills are adapted from [mattpocock/skills](https://github.com/mattpocock/skills), also MIT; see [ATTRIBUTION.md](plugins/grill-with-docs/ATTRIBUTION.md). Some `go-style` rules adapt ideas from [spf13/go-skills](https://github.com/spf13/go-skills), also MIT; see [its ATTRIBUTION.md](plugins/go-style/ATTRIBUTION.md).
+[MIT](LICENSE). The `design-interview` skills are adapted from [mattpocock/skills](https://github.com/mattpocock/skills), also MIT; see [ATTRIBUTION.md](plugins/design-interview/ATTRIBUTION.md). Some `go-style` rules adapt ideas from [spf13/go-skills](https://github.com/spf13/go-skills), also MIT; see [its ATTRIBUTION.md](plugins/go-style/ATTRIBUTION.md).

@@ -1,6 +1,6 @@
 ---
-name: grilling
-description: Grill the user relentlessly about a plan, decision, or idea. Use when the user wants to stress-test their thinking, or uses any 'grill' trigger phrases.
+name: cross-examine
+description: Cross-examine the user relentlessly about a plan, decision, or idea. Use when the user wants their thinking tested hard, or asks to be grilled or cross-examined.
 ---
 
 Interview the user relentlessly until you reach a shared understanding. Map this as a **design tree**: every decision branches into the decisions that hang off it.

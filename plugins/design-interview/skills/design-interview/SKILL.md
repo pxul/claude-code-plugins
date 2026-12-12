@@ -1,10 +1,10 @@
 ---
-name: grill-with-docs
+name: design-interview
 description: A relentless interview to sharpen a plan or design, producing the specification, ADRs, glossary entries, and implementation notes as we go.
 disable-model-invocation: true
 ---
 
-Run a `/grilling` session, using the `/domain-modeling` skill.
+Run a `/cross-examine` session, using the `/domain-modeling` skill.
 
 The session does not produce a PRD or issues. ADRs and glossary (`CONTEXT.md`) entries are recorded as decisions crystallise during the session, per the house `doc-conventions`. When the frontier is empty and understanding is confirmed, produce:
 

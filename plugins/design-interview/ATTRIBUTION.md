@@ -1,6 +1,6 @@
 # Attribution
 
-The `grilling`, `domain-modeling`, and `to-issues` skills, and the `grill-with-docs` wrapper, are adapted from [mattpocock/skills](https://github.com/mattpocock/skills). Local changes: the wrapper produces the house specification/implementation-notes document set instead of a PRD, `ADR-FORMAT.md` follows the house `doc-conventions`, and `to-issues` (upstream `to-tickets`) works from the specification and implementation notes, speaks GitHub and GitLab, and reads the tracker location from the repo rather than a setup skill.
+The `cross-examine` (upstream `grilling`), `domain-modeling` and `to-issues` skills, and the `design-interview` wrapper (upstream `grill-with-docs`), are adapted from [mattpocock/skills](https://github.com/mattpocock/skills). Local changes: the skills are renamed, the wrapper produces the house specification/implementation-notes document set instead of a PRD, `ADR-FORMAT.md` follows the house `doc-conventions`, and `to-issues` (upstream `to-tickets`) works from the specification and implementation notes, speaks GitHub and GitLab, and reads the tracker location from the repo rather than a setup skill.
 
 Original work MIT licensed:
 

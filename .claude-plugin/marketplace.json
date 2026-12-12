@@ -21,6 +21,11 @@
       "description": "Working rules added to every prompt: TDD one test at a time, one plan step at a time, stop and ask about changes the plan does not cover, and change nothing after a \"question:\" prefix."
     },
     {
+      "name": "design-interview",
+      "source": "./plugins/design-interview",
+      "description": "A relentless interview to sharpen a plan or design, producing the specification, ADRs, glossary entries, and implementation notes as we go. Bundles the cross-examine and domain-modeling skills it drives, and to-issues for breaking a specification into end-to-end vertical-slice issues."
+    },
+    {
       "name": "doc-conventions",
       "source": "./plugins/doc-conventions",
       "description": "House document conventions: ADR title/status format, working-note Lifespan lines, the specification/implementation-notes document set for a piece of work, and relocating a document between repositories."
@@ -29,11 +34,6 @@
       "name": "go-style",
       "source": "./plugins/go-style",
       "description": "House Go style rules: interface placement, error handling, doc comments, struct field comments, testing conventions, naming, Go version checks, writing less, package layout, and more."
-    },
-    {
-      "name": "grill-with-docs",
-      "source": "./plugins/grill-with-docs",
-      "description": "A relentless interview to sharpen a plan or design, producing the specification, ADRs, glossary entries, and implementation notes as we go. Bundles the grilling and domain-modeling skills it drives, and to-issues for breaking a specification into end-to-end vertical-slice issues."
     },
     {
       "name": "house-rules",
