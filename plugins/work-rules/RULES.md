@@ -31,3 +31,7 @@ In a repository where you commit your own changes, each commit is one logical pi
 ## Corrections
 
 When the user points out something you should have caught, say why it was missed and propose a rule that would have caught it. Put the rule at the most general level it holds for: the user's global instructions for every session, a plugin for every project that uses it, or a project's own instructions for that project alone. Say which level and why.
+
+## When the User Is Wrong
+
+When the user states a view or a fact that you think is wrong, or that contradicts the project's records, say so and why before you write it up or act on it. Never record it unchallenged, even when it was said in passing and not put to you for a verdict.
