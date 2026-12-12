@@ -1,6 +1,6 @@
 ---
 name: go-style
-description: House Go style rules. Apply when writing or editing Go code — covers interface placement (declare where consumed), error handling (sentinels and wrapping), doc comments, struct field comments, testing conventions (public interface, testify, testdata fixtures), logging with slog, naming and acronyms in names, benchmarking, and line splitting. Use on any Go authoring or review task.
+description: House Go style rules. Apply when writing or editing Go code — covers interface placement (declare where consumed), error handling (sentinels and wrapping), doc comments, struct field comments, testing conventions (public interface, the standard library with go-cmp, testdata fixtures, the race detector, synctest), logging with slog, naming and acronyms in names, benchmarking, line splitting, checking the module's Go version, writing less, and package layout. Use on any Go authoring or review task.
 ---
 
 # Go style
@@ -12,11 +12,10 @@ House Go conventions. Apply when writing or editing Go code, and when reviewing 
 2. **Splitting long lines:** When breaking long lines (e.g. function calls), put each argument on its own line, with the first argument on the line after the opening parenthesis. Observe where practical:
 
 ```go
-assert.NotEqual(
-	t,
-	reflect.ValueOf(orig).Pointer(),
-	reflect.ValueOf(clone).Pointer(),
-	"Clone should be a new instance, not the same pointer as original",
+srv := NewServer(
+	addr,
+	WithTimeout(30*time.Second),
+	WithLogger(logger),
 )
 ```
 
@@ -36,7 +35,15 @@ type Command struct {
 
 6. **Test fixtures in testdata:** When a test's input is a sizeable structured document (TOML, JSON, YAML, golden output, etc.), put it in a `testdata/<name>.<ext>` fixture file and read it in, rather than embedding a large raw string literal. Go ignores `testdata/` directories, and a real file gets editor syntax highlighting. Keep expected values as explicit literals in the test body; favour parse APIs that take an `io.Reader` so fixtures drop straight in.
 
-7. **Test assertions use testify:** Use `github.com/stretchr/testify` for assertions, consistent with the wider codebase — `require` for preconditions that should stop the test (`require.NoError`, `require.ErrorIs`, `require.Len`) and `assert` for value checks (`assert.Equal`, `assert.ElementsMatch`, …). Prefer `assert.Equal(t, want, got)` over `reflect.DeepEqual`; it gives a readable diff. Keep tests table-driven where it fits.
+7. **Test with the standard library and go-cmp:** Follow the assertion style a module's tests already use. In a new module, use the standard `testing` package with `github.com/google/go-cmp/cmp`, as the Go team advises, rather than an assertion library. Compare with `cmp.Diff(want, got)`, which gives a readable diff where `reflect.DeepEqual` gives none, and report a failure with `t.Errorf`, naming the call and its input as well as the difference:
+
+```go
+if diff := cmp.Diff(want, got); diff != "" {
+	t.Errorf("Parse(%q) mismatch (-want +got):\n%s", input, diff)
+}
+```
+
+Use `t.Fatalf` where the test cannot go on, such as after an unexpected error. Keep tests table-driven where it fits.
 
 8. **Multi-line expected values use raw string literals:** Write multi-line expected/golden values (rendered files, generated output, etc.) as raw string literals (backticks) with real newlines and tabs, not as `"line\n" + "line\n"` concatenations — the literal shows the output verbatim as it will appear, and the concatenated form is noisy and hard to read. For genuinely large structured documents, prefer a `testdata/` fixture per rule 6.
 
@@ -58,3 +65,17 @@ type Command struct {
     - Name what a value means, not how it is stored: `expiresAt`, not `unixTime`.
 
     In review, point out poor names, not only breaks of these rules.
+
+15. **Check the module's Go version first:** Before using or suggesting a feature from a recent release, read the `go` line in `go.mod`, and any `//go:build go1.N` constraint on the file, and use only what that version allows. Do not raise the `go` line just to reach a convenience, since every module that depends on this one must then meet it. Since Go 1.27, `go vet`, which `go test` runs, reports standard-library calls too new for the module's version.
+
+16. **Write less:** Read the code the change touches, then stop at the first of these that holds: it does not need to exist; the codebase already has it; the standard library does it; the toolchain does it (`//go:embed`, build tags, the `tool` directive in `go.mod`); a dependency already in `go.mod` does it; it fits in one line. Only then write the smallest thing that works, with no extra files, layers or options. A config field for a value that never changes is a sign this was skipped. Never cut error checks, cleanup, validation where untrusted input arrives, or a test for a branch that is not trivial.
+
+17. **Test loop and helpers:**
+    - Run `go test -race ./...` as the ordinary test loop, not only before a release.
+    - Test concurrent and time-dependent code with `testing/synctest` (Go 1.25+), whose fake clock makes it deterministic. Never sleep in a test to wait for a goroutine.
+    - Use `t.Context()` (Go 1.24+) in tests, not `context.Background()`.
+    - Call `t.Helper()` at the start of a test helper that reports failures, so a failure points at the caller.
+
+18. **Package layout: flat, by domain:** Start with one package, with `main.go` at the module root. Add a package for a domain that can be described in one sentence and does its job without knowing who calls it, one level deep, with imports pointing one way and `main` wiring the packages together. Name a package for what it does (`billing`, `jobs`), never for a layer (`service`, `repository`, `controller`), and never `utils`, `helpers` or `common`. Use `internal/` only in a library, and only one level deep: no other module imports an application's code, so there it only adds depth. Use `cmd/<name>/` only when the module builds more than one binary.
+
+Rules 15 to 18, and the choice of go-cmp in rule 7, adapt ideas from Steve Francia's [spf13/go-skills](https://github.com/spf13/go-skills); see [ATTRIBUTION.md](../../ATTRIBUTION.md).
