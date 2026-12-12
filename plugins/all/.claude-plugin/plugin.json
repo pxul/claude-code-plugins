@@ -8,9 +8,9 @@
   "dependencies": [
     "code-review",
     "core-rules",
+    "design-interview",
     "doc-conventions",
     "go-style",
-    "grill-with-docs",
     "house-rules",
     "message-time",
     "project-planning",
