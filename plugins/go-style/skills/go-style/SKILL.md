@@ -1,6 +1,6 @@
 ---
 name: go-style
-description: House Go style rules. Apply when writing or editing Go code — covers interface placement (declare where consumed), error handling (sentinels and wrapping), doc comments, struct field comments, testing conventions (public interface, the standard library with go-cmp, testdata fixtures, the race detector, synctest), logging with slog, naming and acronyms in names, benchmarking, line splitting, checking the module's Go version, writing less, and package layout. Use on any Go authoring or review task.
+description: House Go style rules. Apply when writing or editing Go code — covers interface placement (declare where consumed), error handling (sentinels and wrapping), doc comments, struct field comments, testing conventions (public interface, the standard library with go-cmp, testdata fixtures, the race detector, synctest), logging with slog, naming and acronyms in names, benchmarking, line splitting, blank lines between steps, checking the module's Go version, writing less, and package layout. Use on any Go authoring or review task.
 ---
 
 # Go style
@@ -31,7 +31,7 @@ type Command struct {
 
 4. **Lean doc comments:** Keep doc comments focused and lean — the shortest text that conveys the contract, usually one or two sentences. Cut restatement and obvious detail; let documented struct fields carry per-field detail rather than repeating it in the type doc. Doc comments still follow https://go.dev/doc/comment (full sentences, begin with the symbol name).
 
-5. **Errors — sentinels and wrapping, never strings:** When your package originates an error condition a caller might branch on, define an exported sentinel (`var ErrX = errors.New("pkg: ...")`) or a typed error, and have callers distinguish it with `errors.Is`/`errors.As` — never by matching on `err.Error()`. When adding context to another error you are propagating, wrap it with `fmt.Errorf("...: %w", err)` so the chain stays inspectable. Plain `errors.New` is fine in tests as a comparison token.
+5. **Errors — sentinels and wrapping, never strings:** When your package originates an error condition a caller might branch on, define an exported sentinel (`var ErrX = errors.New("pkg: ...")`) or a typed error, and have callers distinguish it with `errors.Is`/`errors.As` — never by matching on `err.Error()`. When adding context to another error you are propagating, wrap it with `fmt.Errorf("...: %w", err)` so the chain stays inspectable. A constant message uses `errors.New`, not `fmt.Errorf` with no verbs; when editing a function that has the latter, fix it in passing. Plain `errors.New` is fine in tests as a comparison token.
 
 6. **Test fixtures in testdata:** When a test's input is a sizeable structured document (TOML, JSON, YAML, golden output, etc.), put it in a `testdata/<name>.<ext>` fixture file and read it in, rather than embedding a large raw string literal. Go ignores `testdata/` directories, and a real file gets editor syntax highlighting. Keep expected values as explicit literals in the test body; favour parse APIs that take an `io.Reader` so fixtures drop straight in.
 
@@ -77,5 +77,27 @@ Use `t.Fatalf` where the test cannot go on, such as after an unexpected error. K
     - Call `t.Helper()` at the start of a test helper that reports failures, so a failure points at the caller.
 
 18. **Package layout: flat, by domain:** Start with one package, with `main.go` at the module root. Add a package for a domain that can be described in one sentence and does its job without knowing who calls it, one level deep, with imports pointing one way and `main` wiring the packages together. Name a package for what it does (`billing`, `jobs`), never for a layer (`service`, `repository`, `controller`), and never `utils`, `helpers` or `common`. Use `internal/` only in a library, and only one level deep: no other module imports an application's code, so there it only adds depth. Use `cmd/<name>/` only when the module builds more than one binary.
+
+19. **A blank line between logical steps:** Separate each step of a function body with a blank line: each group of inputs, each collaborator built, the call with its error check, and the return. Keep `if err != nil` directly under the call it checks. In a test, that is between each group of the arrange step, around the act step, and before the assertions:
+
+```go
+func TestStoreTotal(t *testing.T) {
+	orders := []Order{{ID: "a", Pence: 250}, {ID: "b", Pence: 100}}
+	want := 350
+
+	store := NewStore(orders)
+
+	got, err := store.Total()
+	if err != nil {
+		t.Fatalf("Total() error = %v", err)
+	}
+
+	if got != want {
+		t.Errorf("Total() = %d, want %d", got, want)
+	}
+}
+```
+
+20. **Pin a default in one test:** A value from a central default, such as `config.Default()`, has its literal pinned in one test. Other tests refer to the default rather than repeat the literal, so changing it breaks one test.
 
 Rules 15 to 18, and the choice of go-cmp in rule 7, adapt ideas from Steve Francia's [spf13/go-skills](https://github.com/spf13/go-skills); see [ATTRIBUTION.md](../../ATTRIBUTION.md).
