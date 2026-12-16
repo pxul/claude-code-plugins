@@ -12,7 +12,7 @@ Use British English spelling everywhere: prose, documentation, comments and code
 
 ## Lean and plain prose
 
-Two goals: **lean** (no padding) and **plain** (no uncommon words), whether writing fresh or tightening existing text.
+Two goals: lean (no padding) and plain (no uncommon words), whether writing fresh or tightening existing text.
 
 ### Lean
 
@@ -41,9 +41,26 @@ Two goals: **lean** (no padding) and **plain** (no uncommon words), whether writ
 - Keep technical terms of art (idempotent, Superseded, monorepo) even when uncommon. Precision beats plainness when they conflict.
 - If the plain word loses meaning the original carried, keep the original. Never trade accuracy for simplicity.
 
-### Unpublished work
+### State what holds now
 
-Describe unpublished work as the current design, directly. Do not frame it as a change from a previous version (no "rather than a separate field", "reverses the earlier position", "previously X"): unpublished work has no prior version for the reader to contrast against, so the framing only wastes attention. ADRs are the exception, since they record decision history and supersessions.
+Instructions and documentation state what holds now. What was removed or changed, and why, goes in the commit message or the project's history, not in the text. ADRs are the exception, since they record decisions.
+
+The same goes for unpublished work, which has no earlier version for the reader to compare it with: describe it as the current design, with no "rather than a separate field", "reverses the earlier position" or "previously X".
+
+### Abbreviations
+
+Spell an abbreviation out in full the first time it is used in a reply or a document's section, then use the short form: "Container Network Interface (CNI)". This includes ones that seem common, such as OOM and TLS.
+
+### Phrasing that reads as machine-written
+
+Say the thing plainly instead of using:
+
+- A colon joining two clauses for effect ("The cache was never the problem: the clock was"). Write "The clock was wrong, not the cache". A colon before a list, an example or an explanation is fine.
+- Slogans and fragments ("Events in, reports out"). Write "It reads events and writes reports".
+- An abstract noun as the subject ("Editing stays available"). Write "You can still edit it".
+- A sentence that announces a moral ("The real measure is not speed but trust"). Cut it, or give the fact behind it.
+- "X that matters" and "matters most". Say what depends on X.
+- Hedges such as "may read as". Say what is wrong, or leave it out.
 
 ### Banned phrases
 
@@ -84,6 +101,10 @@ Fix length and vocabulary only.
 - Repository, module and package names are identifiers too: always backtick them (`http-client`, `order-service`, `config`, `cli`, `docgen`), including in possessive form (`http-client`'s tests). A repository name is not a proper noun; it stays in backticks wherever it appears.
 - A descriptive phrase is not an identifier: "the order service" (spaced prose) stays plain, whereas the repository `order-service` (the hyphenated token) is backticked.
 
+### Bold
+
+Do not bold words for emphasis in running prose. Bold is for structure, such as a label that opens a list item, or a glossary term where it is defined.
+
 ### Cross-document links
 
 - Link to another document with Markdown link text, never a bare backticked filename. For ADRs, the link text is the hyphenated `ADR-NNN` form: `[ADR-001](001-event-sourced-orders.md)`.
@@ -98,7 +119,11 @@ An inline enumeration of four or more items, or of structurally parallel items, 
 
 - Times use the 24-hour clock: 09:30, 20:00.
 - Write fractions as decimals or words (1.5 hours, half an hour), never as fraction characters such as ½, which are hard to read on a non-retina display.
-- No em dashes. Use a colon, a comma, brackets or a new sentence instead. An en dash in a range (2024–2026) is fine.
-- Anything sent in the user's name (emails, messages, CVs, cover letters, references and LinkedIn recommendations) uses no semicolons: use a full stop, a comma or a colon. This overrides any project rule or memory that offers semicolons in place of em dashes.
+- No em dashes. Use a comma, brackets or a new sentence instead, or a colon before a list, an example or an explanation. An en dash in a range (2024–2026) is fine.
+- Anything sent in the user's name (emails, messages, CVs, cover letters, references and LinkedIn recommendations) uses no semicolons: use a full stop or a comma. This overrides any project rule or memory that offers semicolons in place of em dashes.
 - Markdown is not hard-wrapped: one line per paragraph, so a diff shows only what changed.
-- Commit messages are hard-wrapped at 72 columns, unlike Markdown, since git shows them as written.
+
+## Commit messages
+
+- A subject line, then a short paragraph with one clause, and its reason, for each decision a reviewer could question. Leave out what the code or its comments already say, such as parameter types or how the tests are laid out.
+- Hard-wrapped at 72 columns, unlike Markdown, since git shows them as written.
