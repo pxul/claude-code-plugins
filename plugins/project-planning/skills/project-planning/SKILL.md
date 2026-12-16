@@ -19,6 +19,8 @@ Lists Claude's work, most important first. Each item is a section headed by a sh
 
 A backlog holds only work Claude could start once the user says "go", and it should stay short enough to clear in a session or two. Work that is waiting on the user is a task for them in the todo app, and the item returns once they have done it. Work that is waiting on another project is an item in that project's backlog, which passes the work back when it's done. The hub books a session whenever a backlog has work ready.
 
+An item may wait for a reply from someone outside the project. It starts "Due <date>, unless <who> replies sooner", dated for when an answer would be expected, and says what to do with the reply. If none has come by that date, the item becomes work: tell the user so.
+
 Take an item off when it is done or dropped, and say which in `history.md`.
 
 Claude's recurring work goes in a **Recurring** section at the end of the file, below the one-off items, since it does not belong in the user's todo app. Each recurring item is headed by its title like any other, and says how often it recurs and when it is next due ("Monthly, on the first working day. Next due: 1 December."). When one is done, move its next due date on and say in `history.md` that it was done; the item itself stays.
@@ -34,6 +36,8 @@ Records each session's decisions, since the todo app keeps no history of edits. 
 - An action that cannot wait is set to Today, or the app's equivalent, as it is added, and the session says so, since a todo app may have no priority to mark it urgent.
 - A date goes in as a deadline on a todo. The todo app holds the plan, and the hub project's Done calendar, unless the user's instructions give it another name, holds what the user actually did, which only the hub project writes: at each review it adds an event for each piece of work, at the time it was done. Any project, the hub included, may write to the user's personal calendar, which their instructions name, when the user asks or when it proposes an event and the user agrees. Other calendars are written only as the user's instructions allow. Other calendar work goes to the hub project as an item in its `backlog.md`; if it cannot wait, the session tells the user to open a hub session.
 - Add or change items without asking only when the user has just asked for that change. Propose anything else (sorting the inbox, moving, dating, completing, cancelling or deleting items) and do it once the user agrees.
+- Each Someday todo is dated for its next review, three months ahead unless the user says otherwise, so that the user does not see it every week and stop noticing it. The date is never booked and never counts as missed. A review that goes through Someday shows only the todos whose date has come, and asks whether to start each one, give it a later review date or drop it.
+- When a project is renamed or merged into another, search the todo app's open todos for its old name as well as its old path, and update every match.
 - Cancel a loop that is closed but not done, rather than deleting it, so the app keeps a record of it. Deleting is for mistakes such as duplicates.
 - A todo's time is when its work was planned, not when it was done, so a session never moves a todo to show when it was worked on. A session cannot tell when the user has stopped work on a todo, so at a stopping point it offers to add a new comment on it saying what was done, when and for how long, and what is left if it is not finished, and adds it once the user agrees. It leaves earlier comments as they are, since a todo app may keep no earlier versions of an edited comment, and changes the description only when the todo itself has changed, such as its scope, so that the description says only what is current. If the work is finished, it then ticks the todo off, so the hub reads it as done for its slot; if not, it leaves the todo where it is for the hub project to rebook.
 
@@ -54,6 +58,8 @@ Work a session finds for another project, the hub project included, goes in that
 ## Rules for every project
 
 A rule or preference meant for every project, wherever it comes up, is an item in the `backlog.md` of the project holding the user's global configuration, which their instructions name. Word it with the user in that session. Do not pass it through the hub project, and do not keep it in the project's own files or memory.
+
+A project's `AGENTS.md` holds only the rules particular to it. It does not repeat rules already loaded into every session, such as the house rules on writing, since a copy can drift.
 
 ## No memories
 
