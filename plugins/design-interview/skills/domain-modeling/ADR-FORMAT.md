@@ -4,7 +4,9 @@ ADRs live in `docs/adr/` and follow the house `doc-conventions`, restated here s
 
 - Filename is `NNN-kebab-case.md`, numbered sequentially: `001-slug.md`, `002-slug.md`, …
 - Title is `# NNN — Sentence case description`: the number, a space, an em dash, a space, then a sentence-case description. No `ADR-` prefix, no colon. Acronyms stay capitalised (`HTTP`, `HTTPServer`).
-- Status is a plain line, `Status: Accepted` — not bold, not frontmatter. Other values: `Proposed`, `Deprecated`, `Superseded by NNN`.
+- Status is a plain line, `Status: Proposed` — not bold, not frontmatter. Other values: `Accepted`, `Deprecated`, `Superseded by NNN`.
+- A new ADR is `Proposed` while its change is in review, since a decision is the team's, not its author's. Set it to `Accepted` in the last commit before the change merges, once the team has agreed it.
+- When a specification or the code seems to contradict an `Accepted` ADR, raise it and set out the possibilities: the ADR is superseded, it has not been put into effect yet, or the responsibility has moved elsewhere. Change its status only once the user has said which.
 - No horizontal-rule (`---`) separators anywhere in the body.
 
 Create the `docs/adr/` directory lazily — only when the first ADR is needed. Scan it for the highest existing number and increment by one.
@@ -14,7 +16,7 @@ Create the `docs/adr/` directory lazily — only when the first ADR is needed. S
 ```md
 # 001 — Short sentence-case title of the decision
 
-Status: Accepted
+Status: Proposed
 
 {1-3 sentences: what's the context, what did we decide, and why.}
 ```

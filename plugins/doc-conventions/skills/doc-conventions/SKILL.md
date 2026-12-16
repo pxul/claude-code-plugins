@@ -11,7 +11,9 @@ House conventions for the structure of documents. Prose style, markup and spelli
 
 - Title is `# NNN — Sentence case description`: the number, a space, an em dash, a space, then a sentence-case description. No `ADR-` prefix, no colon.
 - The number matches the `NNN-kebab-case.md` filename.
-- Status is a plain line, `Status: Accepted` — not bold `**Status:**`.
+- Status is a plain line, `Status: Proposed` — not bold `**Status:**`. The other values are `Accepted`, `Deprecated` and `Superseded by NNN`.
+- A new ADR is `Proposed` while its change is in review, since a decision is the team's, not its author's. Set it to `Accepted` in the last commit before the change merges, once the team has agreed it.
+- When a specification or the code seems to contradict an `Accepted` ADR, raise it and set out the possibilities: the ADR is superseded, it has not been put into effect yet, or the responsibility has moved elsewhere. Change its status only once the user has said which.
 - No horizontal-rule (`---`) separators anywhere in the body.
 - Acronyms stay capitalised in titles (`HTTP`, `HTTPServer`).
 
