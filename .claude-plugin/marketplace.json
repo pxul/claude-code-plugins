@@ -18,7 +18,7 @@
     {
       "name": "core-rules",
       "source": "./plugins/core-rules",
-      "description": "Working rules added to every prompt: TDD one test at a time, one plan step at a time, stop and ask about changes the plan does not cover, and change nothing after a \"question:\" prefix."
+      "description": "Working rules added to every prompt: TDD one test at a time (except for small shell scripts), one plan step at a time, stop and ask about changes the plan does not cover, and change nothing after a \"question:\" prefix."
     },
     {
       "name": "design-interview",
