@@ -28,7 +28,7 @@ Keep replies short. Say what is needed and stop: no long preamble, no restating,
 
 ## Email
 
-Any project may draft an email for the user to send, saved as a record beside the messages it answers. Keep each email as a `.md` record giving the date, direction, sender or recipient, subject and text. Once an original `.eml` saved in the project is copied into its record, delete it, keeping any attachment that matters, such as a form, under its own name. An `.eml` given by a path outside the project, such as a mail client's temporary folder, is read and left alone.
+Any project may draft an email for the user to send, saved as a record beside the messages it answers. Keep each email as a `.md` record giving the date, direction, sender or recipient, subject and text. Email records go in `correspondence/<who>/YYYY-MM-DD-<topic>.md`, unless the project's instructions give another place. Once an original `.eml` saved in the project is copied into its record, delete it, keeping any attachment that matters, such as a form, under its own name. An `.eml` given by a path outside the project, such as a mail client's temporary folder, is read and left alone.
 
 When a saved email quotes earlier messages in its thread, record each message as its own dated `.md`, linking to the one it answers.
 
@@ -39,6 +39,8 @@ When the user sends back an edited draft, review it as well as recording it: poi
 Run the project's own build, test, lint and format commands to check a change. Do not install tools to do it; if a check is missing or fails for reasons outside the change, say so.
 
 A check whose result decides the next step, such as a commit, a push or a deploy, is never piped into a command that can hide its exit status, such as `tail`, `head`, `grep` or `tee`, since a pipeline's status is its last command's. Run it on its own, or under `set -o pipefail`, and check its status before going on.
+
+A fix for a fault is tested against the fault itself, by reproducing it or simulating it, not only by a run that happens to succeed.
 
 ## Commit Messages
 
