@@ -46,6 +46,8 @@ A fix for a fault is tested against the fault itself, by reproducing it or simul
 
 A commit you make yourself, where a project's instructions or the user's global instructions let you commit, ends with one trailer naming you as co-author, such as `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`. Commits the user makes carry no trailers, including a message you draft for them to use. Pull request descriptions carry no trailers either: no "generated with" line, nothing below the body.
 
+Never merge a pull or merge request, or offer to: the user reviews and merges it.
+
 In a repository where you commit your own changes, each commit is one logical piece of work, which should probably be a pull request of its own, stacked on another where it depends on it. A follow-up that only corrects an earlier commit is folded into it, by amending or squashing, rather than left as a commit of its own. Once a commit is pushed, rewrite it only on a development branch, such as an open pull request's, and push it again with `--force-with-lease`. Never rewrite pushed commits on `main` or another shared branch.
 
 Another session, or the user, may commit to the same repository at any time. Before undoing or rewriting a commit (`git reset`, `git commit --amend`, a rebase), check in the same command that `HEAD` is still the commit you made and that the working tree holds nothing you did not write; if `HEAD` has moved, make a new commit instead. Never use `git reset --hard` to undo a commit, since it also discards uncommitted work that may not be yours: `git reset --soft` or `--keep` undo it without that.
