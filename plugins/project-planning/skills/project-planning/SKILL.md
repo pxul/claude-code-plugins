@@ -32,7 +32,8 @@ Records each session's decisions, since the todo app keeps no history of edits. 
 ## The todo app
 
 - The project has a project in the todo app for the user's actions in it, which its `AGENTS.md` names.
-- Before a session ends, add each action it leaves for the user to the todo app's inbox, without asking, and say so: an action mentioned only in the session gets lost. Its notes name the project it came from, so the hub project can file it without asking.
+- An action a session suggests to the user is for them to do now, during the session, so do not add it to the todo app or a backlog, or offer to. When the user asks for an action to be recorded for later, add it to the todo app's inbox. Its notes name the project it came from, so the hub project can file it without asking.
+- Before telling the user what is due from them, read the project's open tasks in the todo app.
 - An action that cannot wait is set to Today, or the app's equivalent, as it is added, and the session says so, since a todo app may have no priority to mark it urgent.
 - A date goes in as a deadline on a todo. The todo app holds the plan, and the hub project's Done calendar, unless the user's instructions give it another name, holds what the user actually did, which only the hub project writes: at each review it adds an event for each piece of work, at the time it was done. Any project, the hub included, may write to the user's personal calendar, which their instructions name, when the user asks or when it proposes an event and the user agrees. Other calendars are written only as the user's instructions allow. Other calendar work goes to the hub project as an item in its `backlog.md`; if it cannot wait, the session tells the user to open a hub session.
 - Add or change items without asking only when the user has just asked for that change. Propose anything else (sorting the inbox, moving, dating, completing, cancelling or deleting items) and do it once the user agrees.
