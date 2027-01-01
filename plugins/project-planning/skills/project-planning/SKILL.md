@@ -21,7 +21,9 @@ A backlog holds only work Claude could start once the user says "go", and it sho
 
 An item may wait for a reply from someone outside the project. It starts "Due <date>, unless <who> replies sooner", dated for when an answer would be expected, and says what to do with the reply. If none has come by that date, the item becomes work: tell the user so.
 
-Take an item off when it is done or dropped, and say which in `history.md`.
+Take an item off when it is done or dropped, and say which in `history.md`, with anything in its wording worth keeping.
+
+`backlog.md` is a queue of work, not a record, so git ignores it: list `meta/backlog.md` in the project's `.gitignore`. Nobody then has to commit it, and an item can be added from another project without disturbing the repository. Git keeps no copy of it, so the folder needs a backup of its own. If you do not know that it has one, ask the user before making git ignore the file. Some search tools skip files that git ignores, so open it by its path.
 
 Claude's recurring work goes in a **Recurring** section at the end of the file, below the one-off items, since it does not belong in the user's todo app. Each recurring item is headed by its title like any other, and says how often it recurs and when it is next due ("Monthly, on the first working day. Next due: 1 December."). When one is done, move its next due date on and say in `history.md` that it was done; the item itself stays.
 
@@ -44,7 +46,7 @@ Records each session's decisions, since the todo app keeps no history of edits. 
 
 ## The hub project
 
-The hub project holds the user's loops that belong to no project and plans their week from every project (including the next due dates in each backlog's Recurring section), the todo app and the calendar. It passes work to a project by adding an item to that project's `backlog.md`, without committing. At session start a hook asks for any uncommitted `backlog.md` change to be committed: commit `backlog.md` on its own, with a `history.md` entry noting which items came from the hub project.
+The hub project holds the user's loops that belong to no project and plans their week from every project (including the next due dates in each backlog's Recurring section), the todo app and the calendar. It passes work to a project as any project does (see Other projects).
 
 The hub project lists every project it covers in `projects.md` in its root, a table of each project's name, folder and todo project. A project with no folder, or none in the todo app, says so. Only the hub's sessions change it: a project that joins or is renamed, moved or retired passes the change to the hub's `backlog.md`.
 
@@ -54,7 +56,28 @@ At each weekly review, the hub compares the list with the folder where projects 
 
 ## Other projects
 
-Work a session finds for another project, the hub project included, goes in that project's `backlog.md` and names the project it came from, unless the user asks for it to be done now. When they do, read that repository's `AGENTS.md` or `CLAUDE.md` before changing anything and follow it, since it is not loaded into the session, and add no backlog item for the work. Add an entry to that project's `history.md` saying what changed and which project's session made the change.
+Work a session finds for another project, the hub project included, is handed over unless the user asks for it to be done now. First tell the user what you would hand over and to which project, and wait for them to agree, before doing any of the work: you may be wrong about what the other project needs.
+
+Every handover is an item in the receiving project's `backlog.md`, naming the project it came from and the date. Where the sending project knows the content, it also makes the change, on a branch, so that the receiver does not have to work it out again and decides only how it is filed. The item is then a line or two giving the branch's name and why it is there.
+
+To hand over a branch, the sender:
+
+1. Makes a temporary git worktree in its scratch folder, outside the folder where projects live, on a new branch from the receiver's `main` named `from-<sender>/<topic>`, one for each handover. The receiver's own checkout, and anything that syncs it, is left alone.
+2. Reads the receiver's `AGENTS.md` or `CLAUDE.md` and follows it, but leaves `history.md` and index files alone, since they record what the receiver decides.
+3. Commits the change, saying in the message why it is there and what is unchecked, then removes the worktree and keeps the branch.
+
+To take in a branch, the receiver:
+
+1. Reviews it against the current `main` and tells the user what it found. If it disagrees with most of the change, it says so and stops there: the user decides whether to drop the branch or have the work redone.
+2. Once the user agrees, cherry-picks it onto `main`, which keeps the history in a straight line and never checks out the branch's older files. Conflicts are the receiver's to resolve, with the user where two changes disagree on substance.
+3. Corrects and refiles the change as needed, and amends the commit to include that and the `history.md` entry, before any push. The commit message describes the change as it now stands and names the project it came from. Where the receiver changed the substance, the `history.md` entry says what the sender proposed and why it was changed.
+4. Deletes the item and the branch, which needs `git branch -D`, since git does not see a cherry-picked branch as merged.
+
+Anything owed in return, such as replacing the sender's copy of a page with a link, is handed over the same way.
+
+Only a private repository whose changes are committed straight to `main` receives branches. For one that takes changes through pull requests, the handover is an item alone. For a public one, it is an item in the private project that plans its work, since a branch's name or message could give away a private project.
+
+When the user asks for the work to be done now, read that repository's `AGENTS.md` or `CLAUDE.md` before changing anything and follow it, since it is not loaded into the session, and add no backlog item for the work. Add an entry to that project's `history.md` saying what changed and which project's session made the change.
 
 ## Rules for every project
 
