@@ -25,7 +25,7 @@ Take an item off when it is done or dropped, and say which in `history.md`, with
 
 `backlog.md` is a queue of work, not a record, so git ignores it: list `meta/backlog.md` in the project's `.gitignore`. Nobody then has to commit it, and an item can be added from another project without disturbing the repository. Git keeps no copy of it, so the folder needs a backup of its own. If you do not know that it has one, ask the user before making git ignore the file. Some search tools skip files that git ignores, so open it by its path.
 
-Claude's recurring work goes in a **Recurring** section at the end of the file, below the one-off items, since it does not belong in the user's todo app. Each recurring item is headed by its title like any other, and says how often it recurs and when it is next due ("Monthly, on the first working day. Next due: 1 December."). When one is done, move its next due date on and say in `history.md` that it was done; the item itself stays.
+Claude's recurring work goes in a **Recurring** section at the end of the file, below the one-off items, since it does not belong in the user's todo app. Each recurring item is headed by its title, one heading level below the section's (`###`), and says how often it recurs and when it is next due ("Monthly, on the first working day. Next due: 1 December."). When one is done, move its next due date on and say in `history.md` that it was done; the item itself stays.
 
 ## history.md
 
@@ -58,7 +58,7 @@ At each weekly review, the hub compares the list with the folder where projects 
 
 Work a session finds for another project, the hub project included, is handed over unless the user asks for it to be done now. First tell the user what you would hand over and to which project, and wait for them to agree, before doing any of the work: you may be wrong about what the other project needs.
 
-Every handover is an item in the receiving project's `backlog.md`, naming the project it came from and the date. Where the sending project knows the content, it also makes the change, on a branch, so that the receiver does not have to work it out again and decides only how it is filed. The item is then a line or two giving the branch's name and why it is there.
+Every handover is an item in the receiving project's `backlog.md`. Its text opens with "From <project>, <date>", which the session-start hook reads to tell the user how many items are waiting and where they came from. Where the sending project knows the content, it also makes the change, on a branch, so that the receiver does not have to work it out again and decides only how it is filed. The item is then a line or two giving the branch's name and why it is there.
 
 To hand over a branch, the sender:
 

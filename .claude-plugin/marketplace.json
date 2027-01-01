@@ -48,7 +48,7 @@
     {
       "name": "project-planning",
       "source": "./plugins/project-planning",
-      "description": "Planning conventions for a project: meta/backlog.md for Claude's work, meta/history.md for each session's decisions, the user's actions in their todo app, and a hub project that plans across projects. Projects hand work to each other through backlog items and branches, and join-hub brings a project into the hub."
+      "description": "Planning conventions for a project: meta/backlog.md for Claude's work, meta/history.md for each session's decisions, the user's actions in their todo app, and a hub project that plans across projects. Projects hand work to each other through backlog items and branches, a session-start hook says how many items are waiting, and join-hub brings a project into the hub."
     },
     {
       "name": "stack-diff-doc",
