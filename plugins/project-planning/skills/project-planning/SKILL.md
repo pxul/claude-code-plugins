@@ -19,6 +19,8 @@ Lists Claude's work, most important first. Each item is a section headed by a sh
 
 A backlog holds only work Claude could start once the user says "go", and it should stay short enough to clear in a session or two. Work that is waiting on the user is a task for them in the todo app, and the item returns once they have done it. Work that is waiting on another project is an item in that project's backlog, which passes the work back when it's done. The hub books a session whenever a backlog has work ready.
 
+Work that would take the user less than two minutes, reviewing it included, does not wait in the backlog. If the session finds it in its own project, it offers to do it now rather than adding an item. When a session starts on the backlog, it offers to clear any items that small first, all together, whatever their place in the order. An item with a date that has not come, or one waiting on something else, stays where it is.
+
 An item may wait for a reply from someone outside the project. It starts "Due <date>, unless <who> replies sooner", dated for when an answer would be expected, and says what to do with the reply. If none has come by that date, the item becomes work: tell the user so.
 
 Take an item off when it is done or dropped, and say which in `history.md`, with anything in its wording worth keeping.
