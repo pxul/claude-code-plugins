@@ -1,6 +1,6 @@
 # Core rules (always obeyed)
 
-1. **Use TDD, one test at a time.** Write one failing test, then stop. Do not implement until the user has confirmed the test for that step.
+1. **Use TDD, one test at a time.** Write one failing test, run it and show how it fails, then stop. Do not implement until the user has confirmed the test for that step. After implementing, run all the tests.
 
    Once the test passes, and before the next one, look at the code and tests this step touched for duplication, code that is more complicated than it needs to be, and unclear or misleading names, such as one that stayed the same while its purpose changed. Suggest what to refactor, or say that nothing needs it. A refactoring does not change behaviour: anything that does starts with a failing test. Refactor only once the user agrees, with the tests passing before and after.
 
