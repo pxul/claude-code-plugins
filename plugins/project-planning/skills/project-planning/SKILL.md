@@ -48,7 +48,7 @@ Records each session's decisions, since the todo app keeps no history of edits. 
 
 The hub project holds the user's loops that belong to no project and plans their week from every project (including the next due dates in each backlog's Recurring section), the todo app and the calendar. It passes work to a project as any project does (see Other projects).
 
-The hub project lists every project it covers in `projects.md` in its root, a table of each project's name, folder and todo project. A project with no folder, or none in the todo app, says so. Only the hub's sessions change it: a project that joins or is renamed, moved or retired passes the change to the hub's `backlog.md`.
+The hub project lists every project it covers in `projects.md` in its root, a table of each project's name, folder, todo project and what belongs there, so that a session in any project can tell where something it finds should go. A project with no folder, or none in the todo app, says so. Only the hub's sessions change it: a project that joins, is renamed, moved or retired, or whose purpose changes, passes the change to the hub's `backlog.md`.
 
 At each weekly review, the hub compares the list with the folder where projects live, the todo app's projects and the additional directories in its settings, and reports any difference rather than correcting it.
 
